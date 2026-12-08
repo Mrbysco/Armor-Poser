@@ -1,1 +1,1 @@
-* Fix inability to scroll poses when one is selected
+* Update to 26.4
