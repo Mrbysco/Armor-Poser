@@ -6,7 +6,9 @@ import com.mrbysco.armorposer.config.PoserConfig;
 import com.mrbysco.armorposer.packets.v1.ArmorStandLockedPayload;
 import com.mrbysco.armorposer.packets.v1.ArmorStandScreenPayload;
 import com.mrbysco.armorposer.packets.v1.ArmorStandSyncGroupsPayload;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.client.ConfigScreenFactoryRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
@@ -16,7 +18,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.neoforged.fml.config.ModConfig;
 
 public class ArmorPoserClient implements ClientModInitializer {
 	public static final Identifier SHOW_ARMOR_STANDS = Reference.modLoc("show_armor_stands");
@@ -24,6 +25,7 @@ public class ArmorPoserClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		ConfigRegistry.INSTANCE.register("armorposer", ModConfig.Type.CLIENT, PoserConfig.clientSpec);
+		ConfigScreenFactoryRegistry.INSTANCE.register(Reference.MOD_ID);
 
 		Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, DebugHandler.SHOW_ARMOR_STANDS, new DebugEntryNoop());
 

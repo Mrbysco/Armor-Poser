@@ -13,7 +13,8 @@ import com.mrbysco.armorposer.packets.v1.ArmorStandSwapPayload;
 import com.mrbysco.armorposer.packets.v1.ArmorStandSyncGroupsPayload;
 import com.mrbysco.armorposer.packets.v1.ArmorStandSyncPayload;
 import com.mrbysco.armorposer.packets.v1.ArmorStandUpdateGroupsPayload;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents;
@@ -22,13 +23,12 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.neoforged.fml.config.ModConfig;
 
 public class ArmorPoser implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		ConfigRegistry.INSTANCE.register("armorposer", ModConfig.Type.COMMON, PoserConfig.commonSpec);
+		ConfigRegistry.INSTANCE.register("armorposer", ModConfig.Type.LOCAL, PoserConfig.commonSpec);
 
 		UseItemCallback.EVENT.register((player, world, hand) -> EventHandler.onPlayerRightClickItem(player, hand));
 
