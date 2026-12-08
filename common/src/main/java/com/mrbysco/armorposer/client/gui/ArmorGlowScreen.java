@@ -300,8 +300,8 @@ public class ArmorGlowScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 
 		graphics.centeredText(this.font, this.title, this.width / 2, 4, ARGB.opaque(16777215));
 	}
@@ -317,7 +317,7 @@ public class ArmorGlowScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		//Nope
 	}
 

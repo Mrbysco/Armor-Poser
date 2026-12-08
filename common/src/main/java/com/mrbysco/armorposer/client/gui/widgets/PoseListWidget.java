@@ -60,9 +60,9 @@ public class PoseListWidget extends ObjectSelectionList<PoseListWidget.ListEntry
 	}
 
 	@Override
-	public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
+	public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
 		guiGraphics.fillGradient(getX(), 0, getX() + this.listWidth, parent.height, -1945104368, -1676668912);
-		super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, a);
+		super.extractWidgetRenderState(guiGraphics);
 		guiGraphics.centeredText(this.parent.getScreenFont(), title, getX() + this.listWidth / 2, 2, ARGB.opaque(16777215));
 	}
 
@@ -136,20 +136,20 @@ public class PoseListWidget extends ObjectSelectionList<PoseListWidget.ListEntry
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 			int left = getContentX();
 			int top = getContentY();
-			Matrix3x2fStack pose = guiGraphics.pose();
+			Matrix3x2fStack pose = graphics.pose();
 			pose.pushMatrix();
 			pose.translate(0, top - ((float) height / 2));
-			extractScrollingStringOverContents(guiGraphics.textRenderer(), getName(), 18);
+			extractScrollingStringOverContents(graphics.textRenderer(), getName(), 18);
 
 			if (getSelected() == this)
-				extractPose(guiGraphics, left + 16, top + 28, partialTick);
+				extractPose(graphics, left + 16, top + 28);
 			pose.popMatrix();
 		}
 
-		public void extractPose(GuiGraphicsExtractor guiGraphics, int xPos, int yPos, float partialTick) {
+		public void extractPose(GuiGraphicsExtractor guiGraphics, int xPos, int yPos) {
 			if (armorStandPreview != null) {
 				int startX = xPos - 40;
 				int startY = yPos - 60;

@@ -3,10 +3,10 @@ package com.mrbysco.armorposer.client.gui.widgets;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import com.mrbysco.armorposer.mixin.AbstractSliderButtonAccessor;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -105,14 +105,14 @@ public class RangeSlider extends AbstractSliderButton {
 	}
 
 	private double snapToNearest(double value) {
-		value = Mth.lerp(Mth.clamp(value, 0D, 1D), this.minValue, this.maxValue);
+		value = Mth.lerp(Math.clamp(value, 0D, 1D), this.minValue, this.maxValue);
 
 		value = (stepSize * Math.round(value / stepSize));
 
 		if (this.minValue > this.maxValue) {
-			value = Mth.clamp(value, this.maxValue, this.minValue);
+			value = Math.clamp(value, this.maxValue, this.minValue);
 		} else {
-			value = Mth.clamp(value, this.minValue, this.maxValue);
+			value = Math.clamp(value, this.minValue, this.maxValue);
 		}
 
 		return Mth.map(value, this.minValue, this.maxValue, 0D, 1D);
@@ -135,9 +135,9 @@ public class RangeSlider extends AbstractSliderButton {
 	}
 
 	@Override
-	public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
-		guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ((AbstractSliderButtonAccessor) this).armorposer$getSprite(), this.getX(), this.getY(), this.getWidth(), this.getHeight(), ARGB.white(this.alpha));
-		guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ((AbstractSliderButtonAccessor) this).armorposer$getHandleSprite(), this.getX() + (int) (this.value * (double) (this.width - 8)), this.getY(), 8, this.getHeight(), ARGB.white(this.alpha));
+	public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+		guiGraphics.blitSprite(GuiPipeline.TEXTURED, ((AbstractSliderButtonAccessor) this).armorposer$getSprite(), this.getX(), this.getY(), this.getWidth(), this.getHeight(), ARGB.white(this.alpha));
+		guiGraphics.blitSprite(GuiPipeline.TEXTURED, ((AbstractSliderButtonAccessor) this).armorposer$getHandleSprite(), this.getX() + (int) (this.value * (double) (this.width - 8)), this.getY(), 8, this.getHeight(), ARGB.white(this.alpha));
 		int i = this.active ? 16777215 : 10526880;
 		var message = getMessage().copy().withStyle(style -> style.withColor(i));
 		this.extractScrollingStringOverContents(guiGraphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE), message, 2);

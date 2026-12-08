@@ -241,11 +241,11 @@ public class ArmorPosesScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 
 		Component text = Component.translatable("armorposer.gui.poses.search");
-		guiGraphics.centeredText(getScreenFont(), text, this.width / 2 + PADDING,
+		graphics.centeredText(getScreenFont(), text, this.width / 2 + PADDING,
 				search.getY() - getScreenFont().lineHeight - 2, -1);
 	}
 
@@ -265,7 +265,7 @@ public class ArmorPosesScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		//Nope
 	}
 

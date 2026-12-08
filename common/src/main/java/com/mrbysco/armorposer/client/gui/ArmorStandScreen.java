@@ -18,6 +18,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.LockIconButton;
+import net.minecraft.client.gui.components.ScaledWidgetSprites;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
@@ -50,36 +51,39 @@ import java.util.Optional;
 import java.util.UUID;
 
 public class ArmorStandScreen extends Screen {
-	private static final WidgetSprites MIRROR_POSE_SPRITES = new WidgetSprites(
-			Reference.modLoc("widget/mirror_pose"), Reference.modLoc("widget/mirror_pose_highlighted")
+	private static final ScaledWidgetSprites MIRROR_POSE_SPRITES = new ScaledWidgetSprites(
+			new WidgetSprites(Reference.modLoc("widget/mirror_pose"), Reference.modLoc("widget/mirror_pose_highlighted")), 8, 13
 	);
-	private static final WidgetSprites MIRROR_LEGS_SPRITES = new WidgetSprites(
-			Reference.modLoc("widget/mirror_legs"), Reference.modLoc("widget/mirror_legs_highlighted")
+	private static final ScaledWidgetSprites MIRROR_LEGS_SPRITES = new ScaledWidgetSprites(
+			new WidgetSprites(Reference.modLoc("widget/mirror_legs"), Reference.modLoc("widget/mirror_legs_highlighted")), 14, 14
 	);
-	private static final WidgetSprites MIRROR_ARMS_SPRITES = new WidgetSprites(
-			Reference.modLoc("widget/mirror_arms"), Reference.modLoc("widget/mirror_arms_highlighted")
+	private static final ScaledWidgetSprites MIRROR_ARMS_SPRITES = new ScaledWidgetSprites(
+			new WidgetSprites(Reference.modLoc("widget/mirror_arms"), Reference.modLoc("widget/mirror_arms_highlighted")), 15, 14
 	);
-	private static final WidgetSprites SWAP_TO_HEAD_SPRITES = new WidgetSprites(
-			Reference.modLoc("widget/swap_to_head"), Reference.modLoc("widget/swap_to_head_highlighted")
+	private static final ScaledWidgetSprites SWAP_TO_HEAD_SPRITES = new ScaledWidgetSprites(
+			new WidgetSprites(Reference.modLoc("widget/swap_to_head"), Reference.modLoc("widget/swap_to_head_highlighted")), 15, 13
 	);
-	private static final WidgetSprites MIRROR_HANDS_SPRITES = new WidgetSprites(
-			Reference.modLoc("widget/mirror_hands"), Reference.modLoc("widget/mirror_hands_highlighted")
+	private static final ScaledWidgetSprites MIRROR_HANDS_SPRITES = new ScaledWidgetSprites(
+			new WidgetSprites(Reference.modLoc("widget/mirror_hands"), Reference.modLoc("widget/mirror_hands_highlighted")), 17, 14
 	);
-	private static final WidgetSprites BLOCK_SPRITES = new WidgetSprites(
-			Reference.modLoc("widget/block"), Reference.modLoc("widget/block_disabled"), Reference.modLoc("widget/block_highlighted")
+	private static final ScaledWidgetSprites BLOCK_SPRITES = new ScaledWidgetSprites(
+			new WidgetSprites(Reference.modLoc("widget/block"), Reference.modLoc("widget/block_disabled"), Reference.modLoc("widget/block_highlighted")), 12, 13
 	);
-	private static final WidgetSprites ITEM_SPRITES = new WidgetSprites(
-			Reference.modLoc("widget/item"), Reference.modLoc("widget/item_disabled"), Reference.modLoc("widget/item_highlighted")
+	private static final ScaledWidgetSprites ITEM_SPRITES = new ScaledWidgetSprites(
+			new WidgetSprites(Reference.modLoc("widget/item"), Reference.modLoc("widget/item_disabled"), Reference.modLoc("widget/item_highlighted")), 7, 9
 	);
-	private static final WidgetSprites TOOL_SPRITES = new WidgetSprites(
-			Reference.modLoc("widget/tool"), Reference.modLoc("widget/tool_disabled"), Reference.modLoc("widget/tool_highlighted")
+	private static final ScaledWidgetSprites TOOL_SPRITES = new ScaledWidgetSprites(
+			new WidgetSprites(Reference.modLoc("widget/tool"), Reference.modLoc("widget/tool_disabled"), Reference.modLoc("widget/tool_highlighted")), 10, 12
 	);
+
 	private Map<UUID, CompoundTag> groupMemberSnapshots = new HashMap<>();
 	private final ListTag recordedActions = new ListTag();
 	private final ArmorStand entityArmorStand;
 	private final Vec3 originalPosition;
-	private final ArmorStandData initialArmorStandData = new ArmorStandData();; // Used by pose editing mode to only modify actual changes
-	private final ArmorStandData armorStandData = new ArmorStandData();;
+	private final ArmorStandData initialArmorStandData = new ArmorStandData();
+	; // Used by pose editing mode to only modify actual changes
+	private final ArmorStandData armorStandData = new ArmorStandData();
+	;
 	private final SavePoseScreen savePoseScreen;
 	private final List<String> disabledFeatures;
 	private final double minScale, maxScale;
@@ -172,7 +176,7 @@ public class ArmorStandScreen extends Screen {
 				})
 				.bounds(this.width / 2, 24, 40, 20)
 				.tooltip(Tooltip.create(Component.translatable("armorposer.gui.tooltip.rename"))).build());
-		this.renameButton.visible = false;
+		this.renameButton.setVisible(false);
 		this.renameButton.active = false;
 
 		int offsetX = 110;
@@ -305,7 +309,7 @@ public class ArmorStandScreen extends Screen {
 		offsetX = this.width - 20;
 		int buttonsLeft = 9;
 		int buttonOffset = -4;
-		CustomSpriteButton mirrorPose = this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 8, 13, MIRROR_POSE_SPRITES, (button) -> {
+		this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 20, 20, MIRROR_POSE_SPRITES, Tooltip.create(Component.translatable("armorposer.gui.tooltip.mirror")), (button) -> {
 			//Mirror head
 			float[] head = new float[]{poseTextFields[0].getFloat(), poseTextFields[1].getFloat(), poseTextFields[2].getFloat()};
 			poseTextFields[0].setValue(String.valueOf(head[0]));
@@ -343,10 +347,9 @@ public class ArmorStandScreen extends Screen {
 			poseTextFields[17].setValue(String.valueOf(leftArm[2] != 0 ? -leftArm[2] : 0));
 			this.textFieldUpdated();
 		}));
-		mirrorPose.setTooltip(Tooltip.create(Component.translatable("armorposer.gui.tooltip.mirror")));
 		buttonsLeft--;
 
-		CustomSpriteButton mirrorLegs = this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 14, 14, MIRROR_LEGS_SPRITES, (button) -> {
+		this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 20, 20, MIRROR_LEGS_SPRITES, Tooltip.create(Component.translatable("armorposer.gui.tooltip.mirror_legs")), (button) -> {
 			//Mirror Legs
 			float[] leftLeg = new float[]{poseTextFields[6].getFloat(), poseTextFields[7].getFloat(), poseTextFields[8].getFloat()};
 			float[] rightLeg = new float[]{poseTextFields[9].getFloat(), poseTextFields[10].getFloat(), poseTextFields[11].getFloat()};
@@ -360,10 +363,9 @@ public class ArmorStandScreen extends Screen {
 			poseTextFields[11].setValue(String.valueOf(leftLeg[2] != 0 ? -leftLeg[2] : 0));
 			this.textFieldUpdated();
 		}));
-		mirrorLegs.setTooltip(Tooltip.create(Component.translatable("armorposer.gui.tooltip.mirror_legs")));
 		buttonsLeft--;
 
-		CustomSpriteButton mirrorArms = this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 15, 14, MIRROR_ARMS_SPRITES, (button) -> {
+		CustomSpriteButton mirrorArms = this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 20, 20, MIRROR_ARMS_SPRITES, Tooltip.create(Component.translatable("armorposer.gui.tooltip.mirror_arms")), (button) -> {
 			//Mirror Arms
 			float[] leftArm = new float[]{poseTextFields[12].getFloat(), poseTextFields[13].getFloat(), poseTextFields[14].getFloat()};
 			float[] rightArm = new float[]{poseTextFields[15].getFloat(), poseTextFields[16].getFloat(), poseTextFields[17].getFloat()};
@@ -377,27 +379,24 @@ public class ArmorStandScreen extends Screen {
 			poseTextFields[17].setValue(String.valueOf(leftArm[2] != 0 ? -leftArm[2] : 0));
 			this.textFieldUpdated();
 		}));
-		mirrorArms.setTooltip(Tooltip.create(Component.translatable("armorposer.gui.tooltip.mirror_arms")));
 		buttonsLeft--;
 
-		CustomSpriteButton swapToHead = this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 15, 13, SWAP_TO_HEAD_SPRITES, (button) -> {
+		this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 20, 20, SWAP_TO_HEAD_SPRITES, Tooltip.create(Component.translatable("armorposer.gui.tooltip.swap_head")), (button) -> {
 			//Swap item in main hand with head
 			Services.PLATFORM.swapSlots(this.entityArmorStand, SwapData.Action.SWAP_WITH_HEAD);
 			recordSwapAction(SwapData.Action.SWAP_WITH_HEAD);
 		}));
-		swapToHead.setTooltip(Tooltip.create(Component.translatable("armorposer.gui.tooltip.swap_head")));
 
 		buttonsLeft--;
 
-		CustomSpriteButton swapHands = this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 17, 14, MIRROR_HANDS_SPRITES, (button) -> {
+		this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 20, 20, MIRROR_HANDS_SPRITES, Tooltip.create(Component.translatable("armorposer.gui.tooltip.swap_hands")), (button) -> {
 			//Swap item in main and offhand
 			Services.PLATFORM.swapSlots(this.entityArmorStand, SwapData.Action.SWAP_HANDS);
 			recordSwapAction(SwapData.Action.SWAP_HANDS);
 		}));
-		swapHands.setTooltip(Tooltip.create(Component.translatable("armorposer.gui.tooltip.swap_hands")));
 		buttonsLeft--;
 
-		CustomSpriteButton blockButton = this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 13, 12, BLOCK_SPRITES, (button) -> {
+		CustomSpriteButton blockButton = this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 20, 20, BLOCK_SPRITES, Tooltip.create(Component.translatable("armorposer.gui.tooltip.block")), (button) -> {
 			try {
 				Vec3 pos = this.entityArmorStand.position();
 
@@ -450,10 +449,10 @@ public class ArmorStandScreen extends Screen {
 			}
 
 		}));
-		blockButton.setTooltip(Tooltip.create(Component.translatable("armorposer.gui.tooltip.block")));
 		buttonsLeft--;
 
-		CustomSpriteButton itemButton = this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 7, 9, ITEM_SPRITES, (button) -> {
+		Tooltip itemTooltip = Tooltip.create(Component.translatable("armorposer.gui.tooltip.item").append("\n").append(Component.translatable("armorposer.gui.tooltip.item2").withStyle(ChatFormatting.GRAY)));
+		CustomSpriteButton itemButton = this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 20, 20, ITEM_SPRITES, itemTooltip, (button) -> {
 			if (minecraft.hasShiftDown()) { //If shift is held the item will be upright
 				try {
 					Vec3 pos = this.entityArmorStand.position();
@@ -558,10 +557,9 @@ public class ArmorStandScreen extends Screen {
 				}
 			}
 		}));
-		itemButton.setTooltip(Tooltip.create(Component.translatable("armorposer.gui.tooltip.item").append("\n").append(Component.translatable("armorposer.gui.tooltip.item2").withStyle(ChatFormatting.GRAY))));
 		buttonsLeft--;
 
-		CustomSpriteButton toolButton = this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 10, 12, TOOL_SPRITES, (button) -> {
+		CustomSpriteButton toolButton = this.addRenderableWidget(new CustomSpriteButton(offsetX - (22 * buttonsLeft) - buttonOffset, offsetY, 20, 20, TOOL_SPRITES, Tooltip.create(Component.translatable("armorposer.gui.tooltip.tool")), (button) -> {
 			try {
 				Vec3 pos = this.entityArmorStand.position();
 
@@ -613,7 +611,6 @@ public class ArmorStandScreen extends Screen {
 				//Nope
 			}
 		}));
-		toolButton.setTooltip(Tooltip.create(Component.translatable("armorposer.gui.tooltip.tool")));
 		buttonsLeft--;
 
 		if (this.disabledFeatures.contains("align")) {
@@ -694,7 +691,7 @@ public class ArmorStandScreen extends Screen {
 
 	private void updateRenameButton() {
 		if (!this.oldName.equals(this.changedName)) {
-			this.renameButton.visible = true;
+			this.renameButton.setVisible(true);
 			if (this.minecraft != null && this.minecraft.player != null) {
 				if (!this.hasLevels()) {
 					this.renameButton.active = false;
@@ -704,24 +701,24 @@ public class ArmorStandScreen extends Screen {
 				}
 			}
 		} else {
-			this.renameButton.visible = false;
+			this.renameButton.setVisible(false);
 			this.renameButton.active = false;
 			this.renameButton.setTooltip(Tooltip.create(Component.translatable("armorposer.gui.tooltip.rename")));
 		}
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 
 		// Draw textboxes
 		// Name
-		this.nameField.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		this.nameField.extractRenderState(graphics);
 
-		this.rotationTextField.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		this.rotationTextField.extractRenderState(graphics);
 		for (EditBox textField : this.poseTextFields)
-			textField.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-		this.sizeField.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+			textField.extractRenderState(graphics);
+		this.sizeField.extractRenderState(graphics);
 
 		int offsetY = 20;
 
@@ -758,13 +755,13 @@ public class ArmorStandScreen extends Screen {
 		// Show indicator with group your editing
 		if (!group.isBlank()) {
 			graphics.text(this.font, Component.translatable("armorposer.gui.label.editing_group",
-					Component.literal(group).withStyle(GroupHelper.getFormatForGroup(group))),
+							Component.literal(group).withStyle(GroupHelper.getFormatForGroup(group))),
 					40, 4, whiteColor, true);
 		}
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		//Nope
 	}
 

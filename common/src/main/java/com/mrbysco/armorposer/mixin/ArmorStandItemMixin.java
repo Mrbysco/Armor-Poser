@@ -21,7 +21,7 @@ public class ArmorStandItemMixin {
 			shift = At.Shift.AFTER,
 			ordinal = 0))
 	public void armorposer$useOn(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir,
-	                             @Local ItemStack itemstack, @Local ArmorStand armorstand) {
+	                             @Local(name = "itemStack") ItemStack itemstack, @Local(name = "entity") ArmorStand armorstand) {
 		PoseDefaults.adjustArmorStand(itemstack, armorstand);
 	}
 }

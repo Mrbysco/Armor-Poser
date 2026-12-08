@@ -37,17 +37,17 @@ public class DeletePoseScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+		super.extractRenderState(guiGraphics);
 
-		this.getSelected().extractPose(guiGraphics, this.width / 2 - 5, this.height / 2 - 10, 30);
+		this.getSelected().extractPose(guiGraphics, this.width / 2 - 5, this.height / 2 - 10);
 
 		guiGraphics.centeredText(this.font, this.title, this.width / 2, 20, ARGB.opaque(16777215));
 		guiGraphics.centeredText(this.font, this.warning, this.width / 2, 40, ARGB.opaque(11141120));
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		super.extractTransparentBackground(graphics);
 	}
 }

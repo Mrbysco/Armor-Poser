@@ -11,7 +11,6 @@
   "client": [
     "AbstractSliderButtonAccessor",
     "ArmorStandRendererMixin",
-    "DebugScreenEntriesAccessor",
     "MinecraftMixin"
   ],
   "injectors": {

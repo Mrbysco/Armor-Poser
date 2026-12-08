@@ -2,7 +2,6 @@ package com.mrbysco.armorposer.client.gui;
 
 import com.mrbysco.armorposer.Reference;
 import com.mrbysco.armorposer.client.gui.widgets.ToggleButton;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -99,20 +98,19 @@ public class SavePoseScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		graphics.centeredText(this.font, this.title, this.width / 2, 20, ARGB.opaque(16777215));
 		graphics.text(font, Component.translatable("armorposer.gui.save_pose.include_offset"), this.width / 2 - 60, this.height / 2 - 66,
 				hasOffset ? ARGB.opaque(16777215) : ARGB.opaque(TextColor.GRAY.getValue()), false);
 		graphics.text(font, Component.translatable("armorposer.gui.save_pose.include_actions"), this.width / 2 - 60, this.height / 2 - 46,
 				hasActions ? ARGB.opaque(16777215) : ARGB.opaque(TextColor.GRAY.getValue()), false);
 
-		this.nameField.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		this.nameField.extractRenderState(graphics);
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		super.extractTransparentBackground(graphics);
 	}
 }
