@@ -1,5 +1,6 @@
 package com.mrbysco.armorposer.client.gui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mrbysco.armorposer.Reference;
 import com.mrbysco.armorposer.client.gui.widgets.PoseEntry;
 import com.mrbysco.armorposer.client.gui.widgets.PoseListWidget;
@@ -290,7 +291,7 @@ public class ArmorPosesScreen extends Screen {
 	@Override
 	public boolean mouseClicked(MouseButtonEvent buttonEvent, boolean flag) {
 		boolean clicked = super.mouseClicked(buttonEvent, flag);
-		if (buttonEvent.button() == 1 && search.isMouseOver(buttonEvent.x(), buttonEvent.y())) {
+		if (buttonEvent.button() == InputConstants.MOUSE_BUTTON_LEFT && search.isMouseOver(buttonEvent.x(), buttonEvent.y())) {
 			search.setValue("");
 		}
 		return clicked;
