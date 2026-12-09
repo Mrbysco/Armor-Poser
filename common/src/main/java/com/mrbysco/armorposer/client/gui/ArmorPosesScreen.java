@@ -254,7 +254,7 @@ public class ArmorPosesScreen extends Screen {
 	public boolean keyPressed(KeyEvent event) {
 		if (event.key() == 261) {
 			if (selected != null && selected.userAdded()) {
-				this.minecraft.setScreenAndShow(this.deletePoseScreen);
+				this.minecraft.gui.setScreen(this.deletePoseScreen);
 			}
 		}
 		if (this.poseListWidget[0].keyPressed(event)) {
@@ -314,7 +314,7 @@ public class ArmorPosesScreen extends Screen {
 
 	@Override
 	public void onClose() {
-		this.minecraft.setScreenAndShow(parentScreen);
+		this.minecraft.gui.setScreen(parentScreen);
 	}
 
 	public Minecraft getScreenMinecraft() {

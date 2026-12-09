@@ -76,11 +76,11 @@ public class SavePoseScreen extends Screen {
 				}
 			}
 			Reference.savePose(this.nameField.getValue(), compound);
-			this.minecraft.setScreenAndShow(this.parentScreen);
+			this.minecraft.gui.setScreen(this.parentScreen);
 		}).bounds(this.width / 2 - 66, this.height / 2 + 3, 60, 20).build());
 
 		this.addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, (button) -> {
-			this.minecraft.setScreenAndShow(this.parentScreen);
+			this.minecraft.gui.setScreen(this.parentScreen);
 		}).bounds(this.width / 2 - 4, this.height / 2 + 3, 60, 20).build());
 
 		this.nameField = new EditBox(this.font, this.width / 2 - 90, this.height / 2 - 24, 180, 20, Component.literal("Name"));
